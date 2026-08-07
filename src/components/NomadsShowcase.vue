@@ -2,10 +2,10 @@
   <section class="nomads-showcase-section">
     <div class="showcase-header">
       <div class="header-left">
-        <h2 class="showcase-title">实战案例与爆款模板库 (Nomads Showcase)</h2>
-        <p class="showcase-subtitle">精选高传播广告创意方案，点击“一键套用”快速生成专业文案</p>
+        <h2 class="showcase-title">实战案例与模板库 (Nomads Showcase)</h2>
+        <p class="showcase-subtitle">精选高频实战场景，点击“一键套用”快速生成高质量结果</p>
       </div>
-      <span class="showcase-badge">已收录 {{ showcaseItems.length }} 个广告策划实战模板</span>
+      <span class="showcase-badge">已收录 {{ showcaseItems.length }} 个实战模板</span>
     </div>
 
     <div class="showcase-grid">
@@ -41,95 +41,119 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 
+const props = defineProps<{
+  appTitle?: string;
+  isImage?: boolean;
+}>();
+
+const emit = defineEmits<{
+  (e: 'apply-template', payload: { prompt: string; style?: string }): void;
+}>();
+
 export interface ShowcaseItem {
   id: string;
   tag: string;
   title: string;
   prompt: string;
-  adType?: string;
-  mediaChannel?: string;
-  emotionalAppeal?: string;
+  style?: string;
   usageCount: string;
 }
 
-const emit = defineEmits<{
-  (e: 'apply-template', payload: {
-    prompt: string;
-    adType?: string;
-    mediaChannel?: string;
-    emotionalAppeal?: string;
-  }): void;
-}>();
-
-const showcaseItems = computed<ShowcaseItem[]>(() => [
-  {
-    id: 'guanggao-1',
-    tag: '茶饮烘焙',
-    title: '新茶饮品牌洗脑 Slogan 与分众电梯案',
-    prompt: '针对年轻白领与学生群体，主打全压榨鲜果与零反式脂肪酸，需包含一句压韵洗脑的主 Slogan，电梯高频黄金15秒文案与视觉画面。',
-    adType: '品牌爆款广告 Slogan 与主视觉',
-    mediaChannel: '楼宇电梯广告',
-    emotionalAppeal: '幽默反转洗脑',
-    usageCount: '41.2k'
-  },
-  {
-    id: 'guanggao-2',
-    tag: '智能家居',
-    title: '智能安防指纹锁电梯爆款安全广告',
-    prompt: '面向三四线家庭与都市新婚夫妻，主打3D人脸识别与防撬锁警报，撰写直击家庭安全焦虑的电梯广告与极具说服力的金句。',
-    adType: '分众电梯/户外大牌广告文案',
-    mediaChannel: '楼宇电梯广告',
-    emotionalAppeal: '痛点焦虑共鸣',
-    usageCount: '36.8k'
-  },
-  {
-    id: 'guanggao-3',
-    tag: '汽车出行',
-    title: '新能源豪华SUV户外大牌与主视觉',
-    prompt: '针对中产阶级精英人群，主打1200km超长续航与零重力尊享座椅，设计机场与高速公路户外大牌主视觉文案与高奢品牌故事。',
-    adType: '品牌爆款广告 Slogan 与主视觉',
-    mediaChannel: '户外大屏海报',
-    emotionalAppeal: '高级感品牌向',
-    usageCount: '48.5k'
-  },
-  {
-    id: 'guanggao-4',
-    tag: '数码家电',
-    title: '618 大促旗舰耳机 15s 信息流脚本',
-    prompt: '针对Z世代游戏玩家与音乐发烧友，主打超低延迟与主动降噪，撰写黄金3秒震撼痛点开头、前后对比场景与618限时破价促单Call-to-Action。',
-    adType: '信息流短视频广告脚本 (15-30s)',
-    mediaChannel: '社交信息流',
-    emotionalAppeal: '性价比极致诱惑',
-    usageCount: '52.1k'
-  },
-  {
-    id: 'guanggao-5',
-    tag: '传统白酒',
-    title: '高端酱香白酒中秋节点营销广告全案',
-    prompt: '面向商务宴请与中秋送礼人群，主打百年古法酿造与尊贵礼盒，撰写情感温情向品牌广告主文案、朋友圈海报与视听分镜指导。',
-    adType: '节日节点营销广告全案',
-    mediaChannel: '社交信息流',
-    emotionalAppeal: '高级感品牌向',
-    usageCount: '33.4k'
-  },
-  {
-    id: 'guanggao-6',
-    tag: '智能家电',
-    title: '全自动洗地扫地机全渠道传播案',
-    prompt: '面向养宠家庭与新手妈妈，主打彻底解放双手与高温自清洁消毒，设计广播音频洗脑口吻与电梯高频促单闭环。',
-    adType: '分众电梯/户外大牌广告文案',
-    mediaChannel: '广播音频',
-    emotionalAppeal: '痛点焦虑共鸣',
-    usageCount: '29.7k'
+// 模拟实战案例数据库（支持根据文本/图像类及应用主题切换）
+const showcaseItems = computed<ShowcaseItem[]>(() => {
+  if (props.isImage) {
+    return [
+      {
+        id: 'img-1',
+        tag: '写真肖像',
+        title: '商务精英形象照',
+        prompt: '高端写字楼背景，身穿深蓝色西装，眼神自信专注，赛博朋克光影效果',
+        style: '<photography>',
+        usageCount: '18.5k'
+      },
+      {
+        id: 'img-2',
+        tag: '概念插画',
+        title: '未来科幻城市海报',
+        prompt: '霓虹灯光的赛博朋克立体城市，飞行汽车，高品质概念插画，8k分辨率',
+        style: '<illustration>',
+        usageCount: '24.1k'
+      },
+      {
+        id: 'img-3',
+        tag: '二次元动漫',
+        title: '日系国潮动漫角色',
+        prompt: '穿着现代汉服的国风少年，手持纸伞，水彩漫感，唯美光感与柔光滤镜',
+        style: '<anime>',
+        usageCount: '15.9k'
+      },
+      {
+        id: 'img-4',
+        tag: '水彩艺术',
+        title: '治愈系自然风景画',
+        prompt: '晨雾中的森林湖泊，阳光穿透树林，水彩渐变质感，温馨治愈风格',
+        style: '<watercolor>',
+        usageCount: '12.3k'
+      }
+    ];
+  } else {
+    return [
+      {
+        id: 'text-1',
+        tag: '职场总结',
+        title: '周报 OKR 成果提炼',
+        prompt: '本周完成了核心模块优化与线上异常排查，请帮我梳理为具备量化指标的 OKR 汇报文案',
+        style: '专业干练，结果导向',
+        usageCount: '32.8k'
+      },
+      {
+        id: 'text-2',
+        tag: '高情商沟通',
+        title: '拒绝不合理加班话术',
+        prompt: '领导在周末突然布置非紧急任务，如何高情商、委婉且有理有据地推迟到工作日处理？',
+        style: '高情商，委婉，有情调',
+        usageCount: '28.4k'
+      },
+      {
+        id: 'text-3',
+        tag: '短视频文案',
+        title: '知识干货吸睛开头',
+        prompt: '准备制作一条关于高效学习法的短视频，设计 3 个能在前 3 秒留住用户的爆款口播开头',
+        style: '专业干练，结果导向',
+        usageCount: '45.1k'
+      },
+      {
+        id: 'text-4',
+        tag: '商务公文',
+        title: '跨部门协同申请函',
+        prompt: '因项目上线需要研发部门配合联调，撰写一份正式、严谨且明确时间节点的协同申请书',
+        style: '专业干练，结果导向',
+        usageCount: '19.7k'
+      },
+      {
+        id: 'text-5',
+        tag: '小红书种草',
+        title: '实战干货笔记排版',
+        prompt: '分享 5 个提升日常工作效率的文字工具，语言亲切，搭配吸引人的标题与 Emoji 排版',
+        style: '高情商，委婉，有情调',
+        usageCount: '36.2k'
+      },
+      {
+        id: 'text-6',
+        tag: '学术润色',
+        title: '论文摘要与结论重构',
+        prompt: '将以下粗糙的研究结论重写为学术规范、逻辑严密且无语法语病的论文摘要总结',
+        style: '专业干练，结果导向',
+        usageCount: '22.0k'
+      }
+    ];
   }
-]);
+});
 
 function applyTemplate(item: ShowcaseItem) {
   emit('apply-template', {
     prompt: item.prompt,
-    adType: item.adType,
-    mediaChannel: item.mediaChannel,
-    emotionalAppeal: item.emotionalAppeal
+    style: item.style
   });
 }
 </script>
